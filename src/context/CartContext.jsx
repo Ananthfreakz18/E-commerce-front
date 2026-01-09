@@ -30,7 +30,7 @@ export const CartProvider = ({ children }) => {
     
     try {
       setLoading(true);
-      const response = await axios.get('/api/cart');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/cart');
       setCart(response.data);
     } catch (error) {
       console.error('Error loading cart:', error);
@@ -45,7 +45,7 @@ export const CartProvider = ({ children }) => {
     }
 
     try {
-      const response = await axios.post('/api/cart', {
+      const response = await axios.post('https://e-commerce-lsnp.onrender.com/api/cart', {
         productId,
         quantity
       });
@@ -59,7 +59,7 @@ export const CartProvider = ({ children }) => {
 
   const updateCartItem = async (itemId, quantity) => {
     try {
-      const response = await axios.put(`/api/cart/${itemId}`, { quantity });
+      const response = await axios.put(`https://e-commerce-lsnp.onrender.com/api/cart/${itemId}`, { quantity });
       setCart(response.data);
       return { success: true };
     } catch (error) {
@@ -70,7 +70,7 @@ export const CartProvider = ({ children }) => {
 
   const removeFromCart = async (itemId) => {
     try {
-      const response = await axios.delete(`/api/cart/${itemId}`);
+      const response = await axios.delete(`https://e-commerce-lsnp.onrender.com/api/cart/${itemId}`);
       setCart(response.data);
       return { success: true };
     } catch (error) {
@@ -81,7 +81,7 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = async () => {
     try {
-      await axios.delete('/api/cart');
+      await axios.delete('https://e-commerce-lsnp.onrender.com/api/cart');
       setCart(null);
       return { success: true };
     } catch (error) {

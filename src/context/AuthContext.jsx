@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      const response = await axios.get('/api/auth/me');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/auth/me');
       setUser(response.data);
     } catch (error) {
       console.error('Error loading user:', error);
@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post('/api/auth/login', { email, password });
+      const response = await axios.post('https://e-commerce-lsnp.onrender.com/api/auth/login', { email, password });
       const { token, ...userData } = response.data;
       
       localStorage.setItem('token', token);
@@ -69,7 +69,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password) => {
     try {
-      const response = await axios.post('/api/auth/register', {
+      const response = await axios.post('https://e-commerce-lsnp.onrender.com/api/auth/register', {
         name,
         email,
         password

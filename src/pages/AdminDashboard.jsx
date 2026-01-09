@@ -32,7 +32,7 @@ const AdminDashboard = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/products?limit=100');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/products?limit=100');
       setProducts(response.data.products);
     } catch (error) {
       console.error('Error fetching products:', error);
@@ -45,7 +45,7 @@ const AdminDashboard = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/orders/admin/all');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/orders/admin/all');
       setOrders(response.data);
     } catch (error) {
       console.error('Error fetching orders:', error);
@@ -74,10 +74,10 @@ const AdminDashboard = () => {
       };
 
       if (editingProduct) {
-        await axios.put(`/api/products/${editingProduct._id}`, productData);
+        await axios.put(`https://e-commerce-lsnp.onrender.com/api/products/${editingProduct._id}`, productData);
         toast.success('Product updated successfully');
       } else {
-        await axios.post('/api/products', productData);
+        await axios.post('https://e-commerce-lsnp.onrender.com/api/products', productData);
         toast.success('Product created successfully');
       }
 
@@ -121,7 +121,7 @@ const AdminDashboard = () => {
     }
 
     try {
-      await axios.delete(`/api/products/${productId}`);
+      await axios.delete(`https://e-commerce-lsnp.onrender.com/api/products/${productId}`);
       toast.success('Product deleted successfully');
       fetchProducts();
     } catch (error) {
@@ -131,7 +131,7 @@ const AdminDashboard = () => {
 
   const handleDeliverOrder = async (orderId) => {
     try {
-      await axios.put(`/api/orders/${orderId}/deliver`);
+      await axios.put(`https://e-commerce-lsnp.onrender.com/api/orders/${orderId}/deliver`);
       toast.success('Order marked as delivered');
       fetchOrders();
     } catch (error) {

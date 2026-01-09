@@ -32,7 +32,7 @@ const ProductListing = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get('/api/products/categories/list');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/products/categories/list');
       setCategories(response.data);
     } catch (error) {
       console.error('Error fetching categories:', error);
@@ -53,7 +53,7 @@ const ProductListing = () => {
       if (filters.minPrice) params.minPrice = filters.minPrice;
       if (filters.maxPrice) params.maxPrice = filters.maxPrice;
 
-      const response = await axios.get('/api/products', { params });
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/products', { params });
       setProducts(response.data.products);
       setPagination({
         currentPage: response.data.currentPage,

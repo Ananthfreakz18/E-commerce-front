@@ -91,13 +91,13 @@ const Checkout = () => {
         country: formData.country
       };
 
-      const response = await axios.post('/api/orders', {
+      const response = await axios.post('https://e-commerce-lsnp.onrender.com/api/orders', {
         shippingAddress,
         paymentMethod: formData.paymentMethod
       });
 
       // Mark order as paid (in a real app, this would be done after payment confirmation)
-      await axios.put(`/api/orders/${response.data._id}/pay`);
+      await axios.put(`https://e-commerce-lsnp.onrender.com/api/orders/${response.data._id}/pay`);
 
       setOrderId(response.data._id);
       setOrderPlaced(true);

@@ -42,7 +42,7 @@ const Account = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/orders');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/orders');
       setOrders(response.data);
     } catch (error) {
       console.error('Error fetching orders:', error);
@@ -71,7 +71,7 @@ const Account = () => {
         country: formData.country
       };
 
-      const response = await axios.put('/api/users/profile', {
+      const response = await axios.put('https://e-commerce-lsnp.onrender.com/api/users/profile', {
         name: formData.name,
         email: formData.email,
         phone: formData.phone,

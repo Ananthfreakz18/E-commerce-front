@@ -15,7 +15,7 @@ const HomePage = () => {
 
   const fetchFeaturedProducts = async () => {
     try {
-      const response = await axios.get('/api/products?featured=true&limit=6');
+      const response = await axios.get('https://e-commerce-lsnp.onrender.com/api/products?featured=true&limit=6');
       setFeaturedProducts(response.data.products);
     } catch (error) {
       console.error('Error fetching featured products:', error);
